@@ -1,0 +1,992 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ALONE | Infinite Humanitarian Protocol</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <style>
+      :root {
+        --primary: #d4a017;
+        --dark: #0a0a0b;
+        --dark-soft: #161618;
+        --light: #fdfdfd;
+        --gold-glow: rgba(212, 160, 23, 0.4);
+        --transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        outline: none;
+      }
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        background: var(--light);
+        color: var(--dark);
+        overflow-x: hidden;
+      }
+      .container {
+        max-width: 1300px;
+        margin: 0 auto;
+        padding: 0 40px;
+      }
+
+      /* FIXED CLEAN NAVIGATION */
+      header {
+        position: fixed;
+        width: 100%;
+        top: 0;
+        z-index: 2000;
+        padding: 18px 0;
+        background: white;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+      }
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 40px;
+      }
+      .logo {
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: var(--dark);
+        cursor: pointer;
+        text-decoration: none;
+        letter-spacing: -1px;
+      }
+      .logo span {
+        color: var(--primary);
+      }
+      .nav-links {
+        display: flex;
+        gap: 40px;
+        list-style: none;
+      }
+      .nav-links a {
+        text-decoration: none;
+        color: var(--dark);
+        font-weight: 700;
+        font-size: 0.8rem;
+        letter-spacing: 1px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+      .nav-links a:hover,
+      .nav-links a.active {
+        color: var(--primary);
+      }
+
+      /* PAGE ENGINE */
+      .page-engine {
+        display: none;
+        opacity: 0;
+        transform: translateY(30px);
+        min-height: 100vh;
+        animation: pageIn 0.8s forwards;
+        padding-bottom: 100px;
+      }
+      .page-engine.active {
+        display: block;
+      }
+      @keyframes pageIn {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* HERO SECTION */
+      .hero {
+        height: 70vh;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: white;
+        overflow: hidden;
+        margin-top: 75px;
+      }
+      .hero-bg {
+        position: absolute;
+        inset: 0;
+        background-size: cover;
+        background-position: center;
+        z-index: -1;
+        filter: brightness(0.5);
+        transition: 1.5s;
+        transform: scale(1.05);
+      }
+      .hero-content h1 {
+        font-size: 6.5rem;
+        font-weight: 800;
+        line-height: 0.85;
+        letter-spacing: -4px;
+        margin-bottom: 20px;
+      }
+
+      /* BROADCAST TERMINAL */
+      .terminal-wrap {
+        max-width: 1100px;
+        margin: -100px auto 100px;
+        padding: 0 20px;
+        position: relative;
+        z-index: 100;
+      }
+      .terminal-glass {
+        background: white;
+        border-radius: 40px;
+        padding: 60px;
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 60px;
+        box-shadow: 0 40px 100px rgba(0, 0, 0, 0.08);
+        border: 1px solid #eee;
+      }
+
+      /* MISSION SECTION */
+      .mission-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 35px;
+        margin-top: 60px;
+      }
+      .mission-card {
+        background: white;
+        border-radius: 35px;
+        overflow: hidden;
+        border: 1px solid #f0f0f0;
+        transition: var(--transition);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+      }
+      .mission-card:hover {
+        transform: translateY(-15px);
+        border-color: var(--primary);
+        box-shadow: 0 30px 60px rgba(212, 160, 23, 0.1);
+      }
+      .mission-card img {
+        width: 100%;
+        height: 260px;
+        object-fit: cover;
+      }
+      .mission-body {
+        padding: 35px;
+      }
+      .mission-tag {
+        font-weight: 800;
+        font-size: 0.65rem;
+        color: var(--primary);
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+        display: block;
+      }
+
+      /* DONOR WALL */
+      .donor-tab {
+        background: var(--dark);
+        border-radius: 80px;
+        padding: 100px 60px;
+        color: white;
+        margin-top: 50px;
+      }
+      .donor-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 30px;
+        margin-top: 60px;
+      }
+      .donor-card {
+        background: var(--dark-soft);
+        padding: 40px;
+        border-radius: 40px;
+        border: 1px solid #222;
+        transition: 0.3s;
+      }
+      .donor-card .amt {
+        color: var(--primary);
+        font-size: 2.2rem;
+        font-weight: 800;
+        margin-top: 10px;
+      }
+
+      /* FOOTER */
+      footer {
+        background: var(--dark);
+        color: white;
+        padding: 100px 0 60px;
+        border-radius: 80px 80px 0 0;
+        margin-top: 50px;
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1.5fr;
+        gap: 80px;
+        margin-bottom: 80px;
+      }
+      .footer-col h4 {
+        color: var(--primary);
+        font-size: 0.8rem;
+        letter-spacing: 3px;
+        margin-bottom: 30px;
+        text-transform: uppercase;
+        font-weight: 800;
+      }
+      .footer-links {
+        list-style: none;
+      }
+      .footer-links li {
+        margin-bottom: 18px;
+        opacity: 0.5;
+        transition: 0.3s;
+        cursor: pointer;
+        font-size: 0.9rem;
+      }
+      .footer-links li:hover {
+        opacity: 1;
+        color: var(--primary);
+        transform: translateX(10px);
+      }
+
+      /* BUTTONS & INPUTS */
+      .btn-gold {
+        background: var(--primary);
+        color: white;
+        border: none;
+        padding: 20px 40px;
+        border-radius: 100px;
+        font-weight: 800;
+        cursor: pointer;
+        transition: 0.3s;
+        letter-spacing: 2px;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+      }
+      .btn-gold:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 30px var(--gold-glow);
+      }
+      .field-input {
+        width: 100%;
+        padding: 18px;
+        border-radius: 15px;
+        border: 1px solid #eee;
+        background: #f9f9f9;
+        font-family: inherit;
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div class="logo" onclick="route('home')">ALONE<span>.</span></div>
+        <ul class="nav-links">
+          <li>
+            <a onclick="route('home')" id="lnk-home" class="active">PROTOCOL</a>
+          </li>
+          <li><a onclick="route('about')" id="lnk-about">THE MISSION</a></li>
+          <li>
+            <a onclick="route('missions')" id="lnk-missions">DEPLOYMENTS</a>
+          </li>
+          <li><a onclick="route('donors')" id="lnk-donors">THE LEDGER</a></li>
+        </ul>
+        <button
+          class="btn-gold"
+          style="padding: 12px 28px"
+          onclick="route('home')"
+        >
+          Connect Aid
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- HOME VIEW -->
+      <section id="home-view" class="page-engine active">
+        <div class="hero">
+          <div class="hero-bg" id="hero-bg"></div>
+          <div class="hero-content">
+            <p
+              style="
+                letter-spacing: 8px;
+                font-weight: 800;
+                color: var(--primary);
+                margin-bottom: 20px;
+              "
+            >
+              VERIFIED HUMANITARIAN IMPACT
+            </p>
+            <h1>RADICAL<br /><span>IMPACT.</span></h1>
+          </div>
+        </div>
+
+        <div class="terminal-wrap" id="impact-terminal">
+          <div class="terminal-glass">
+            <div>
+              <h2
+                style="
+                  font-size: 2.2rem;
+                  margin-bottom: 30px;
+                  letter-spacing: -1px;
+                "
+              >
+                Impact Broadcast
+              </h2>
+
+              <div
+                style="
+                  display: grid;
+                  grid-template-columns: 1fr 1fr;
+                  gap: 15px;
+                  margin-bottom: 20px;
+                "
+              >
+                <div>
+                  <label
+                    style="
+                      display: block;
+                      font-weight: 800;
+                      font-size: 0.65rem;
+                      color: var(--primary);
+                      letter-spacing: 2px;
+                      margin-bottom: 10px;
+                    "
+                    >DONOR NAME</label
+                  >
+                  <input
+                    type="text"
+                    id="inName"
+                    class="field-input"
+                    placeholder="e.g. John Doe"
+                  />
+                </div>
+                <div>
+                  <label
+                    style="
+                      display: block;
+                      font-weight: 800;
+                      font-size: 0.65rem;
+                      color: var(--primary);
+                      letter-spacing: 2px;
+                      margin-bottom: 10px;
+                    "
+                    >COUNTRY</label
+                  >
+                  <input
+                    type="text"
+                    id="inCountry"
+                    class="field-input"
+                    placeholder="e.g. Ethiopia"
+                  />
+                </div>
+              </div>
+
+              <div style="margin-bottom: 20px">
+                <label
+                  style="
+                    display: block;
+                    font-weight: 800;
+                    font-size: 0.65rem;
+                    color: var(--primary);
+                    letter-spacing: 2px;
+                    margin-bottom: 10px;
+                  "
+                  >DONATION SECTOR</label
+                >
+                <select id="inSector" class="field-input">
+                  <option value="General Aid">🌍 General Aid</option>
+                  <option value="Education">🎓 Education & Tech</option>
+                  <option value="Medical">🏥 Medical & Vaccines</option>
+                  <option value="Infrastructure">
+                    🏗️ Infrastructure & Water
+                  </option>
+                </select>
+              </div>
+
+              <div style="margin-bottom: 30px">
+                <label
+                  style="
+                    display: block;
+                    font-weight: 800;
+                    font-size: 0.65rem;
+                    color: var(--primary);
+                    letter-spacing: 2px;
+                    margin-bottom: 10px;
+                  "
+                  >AMOUNT (USD)</label
+                >
+                <input
+                  type="number"
+                  id="inAmt"
+                  class="field-input"
+                  placeholder="0.00"
+                />
+              </div>
+
+              <button
+                class="btn-gold"
+                style="width: 100%"
+                onclick="executeImpact()"
+              >
+                Initiate Protocol
+              </button>
+            </div>
+
+            <div
+              style="
+                text-align: center;
+                border-left: 1px solid #eee;
+                padding-left: 60px;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+              "
+            >
+              <label
+                style="
+                  color: var(--primary);
+                  font-weight: 800;
+                  font-size: 0.65rem;
+                  letter-spacing: 3px;
+                "
+                >TOTAL GLOBAL AID</label
+              >
+              <h2
+                style="font-size: 4rem; font-weight: 800; margin: 15px 0"
+                id="mainCounter"
+              >
+                $4,120,000
+              </h2>
+              <p style="opacity: 0.4; font-size: 0.8rem">
+                Live verification via Alone Ledger 2026.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT VIEW -->
+      <section id="about-view" class="page-engine">
+        <div class="container" style="padding-top: 150px">
+          <div
+            style="
+              display: grid;
+              grid-template-columns: 1fr 1fr;
+              gap: 80px;
+              align-items: center;
+            "
+          >
+            <img
+              src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=1000"
+              style="
+                width: 100%;
+                border-radius: 40px;
+                box-shadow: 20px 20px 0 var(--primary);
+              "
+            />
+            <div>
+              <span class="mission-tag">Our Philosophy</span>
+              <h2
+                style="
+                  font-size: 4rem;
+                  font-weight: 800;
+                  margin: 20px 0;
+                  line-height: 1;
+                "
+              >
+                Transparency is<br />the Default.
+              </h2>
+              <p
+                style="
+                  font-size: 1.1rem;
+                  line-height: 1.8;
+                  opacity: 0.6;
+                  margin-bottom: 30px;
+                "
+              >
+                The Alone Protocol was built to bridge the gap between donors
+                and the ground team. By using verifiable ledger technology, we
+                ensure every dollar translates directly into real-world change
+                without the friction of traditional bureaucracy.
+              </p>
+              <button class="btn-gold" onclick="route('home')">
+                Start Your Impact
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MISSIONS VIEW -->
+      <section id="missions-view" class="page-engine">
+        <div class="container" style="padding-top: 150px">
+          <div
+            style="text-align: center; max-width: 800px; margin: 0 auto 80px"
+          >
+            <span class="mission-tag">Active Deployments</span>
+            <h2 style="font-size: 4rem; font-weight: 800; margin-top: 20px">
+              Direct Delivery Channels
+            </h2>
+            <p style="font-size: 1.1rem; line-height: 1.8; opacity: 0.6">
+              Each mission is a specific corridor where aid is tracked from
+              broadcast to local delivery.
+            </p>
+          </div>
+
+          <div class="mission-grid">
+            <div class="mission-card ">
+              <div class="water">
+
+              </div>
+              <div class="mission-body">
+                <span class="mission-tag">Infrastructure</span>
+                <h3>Solar Water Wells</h3>
+                <p>
+                  Building solar-powered boreholes in the Somali region. Each
+                  well provides clean water to 200+ households.
+                </p>
+                <button
+                  class="btn-gold"
+                  style="width: 100%; padding: 15px"
+                  onclick="contributeTo('Infrastructure')"
+                >
+                  Contribute
+                </button>
+              </div>
+            </div>
+            <div class="mission-card ">
+              <div class="school">
+
+              </div>
+            
+              
+              <div class="mission-body">
+                <span class="mission-tag">Education</span>
+                <h3>Rural Tech Hubs</h3>
+                <p>
+                  Bringing digital literacy to remote districts by building
+                  satellite-connected learning hubs.
+                </p>
+                <button
+                  class="btn-gold"
+                  style="width: 100%; padding: 15px"
+                  onclick="contributeTo('Education')"
+                >
+                  Contribute
+                </button>
+              </div>
+            </div>
+            <div class="mission-card">
+              <div class="vaccine">
+
+              </div>
+              
+              <div class="mission-body">
+                <span class="mission-tag">Medical</span>
+                <h3>Vaccine Logistics</h3>
+                <p>
+                  Using temperature-controlled storage and drone delivery to
+                  provide critical vaccines to mountain villages.
+                </p>
+                <button
+                  class="btn-gold"
+                  style="width: 100%; padding: 15px"
+                  onclick="contributeTo('Medical')"
+                >
+                  Contribute
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DONORS VIEW -->
+      <section id="donors-view" class="page-engine">
+        <div class="container">
+          <div class="donor-tab">
+            <div style="text-align: center">
+              <h4
+                style="
+                  color: var(--primary);
+                  letter-spacing: 5px;
+                  font-weight: 800;
+                "
+              >
+                GLOBAL CONTRIBUTORS
+              </h4>
+              <h2 style="font-size: 3.5rem; margin-top: 10px">
+                The Hall of Impact
+              </h2>
+            </div>
+            <div class="donor-grid" id="donor-ledger"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <div class="logo">ALONE<span>.</span></div>
+            <p style="opacity: 0.5; line-height: 1.8; margin-top: 20px">
+              Verifiable peer-to-peer humanitarian aid. No middlemen, no
+              friction. Direct human impact.
+            </p>
+          </div>
+          <div class="footer-col">
+            <h4>Protocol</h4>
+            <ul class="footer-links">
+              <li onclick="route('home')">Impact Terminal</li>
+              <li>Audit Reports</li>
+              <li>Transparency Ledger</li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Company</h4>
+            <ul class="footer-links">
+              <li onclick="route('about')">Mission</li>
+              <li onclick="route('missions')">Deployments</li>
+              <li>Contact</li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Newsletter</h4>
+            <input
+              type="text"
+              placeholder="Email Address"
+              style="
+                width: 100%;
+                padding: 15px;
+                border-radius: 12px;
+                background: #1f1f22;
+                border: 1px solid #333;
+                color: white;
+                margin-bottom: 15px;
+              "
+            />
+            <button class="btn-gold" style="width: 100%; padding: 15px">
+              Subscribe
+            </button>
+          </div>
+        </div>
+        <div
+          style="
+            border-top: 1px solid #222;
+            padding-top: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            opacity: 0.4;
+            font-size: 0.75rem;
+          "
+        >
+          <p>© 2026 ALONE PROTOCOL. ADDIS ABABA, ETHIOPIA.</p>
+          <p>DESIGNED FOR THE FRONTIER</p>
+        </div>
+      </div>
+    </footer>
+
+  <script>
+const API_KEY = "9GoYKPQmQoGAg28HUDyvJwhivmqpZznOpHKbAwDK1HdOLukW1y1T9JaN";
+const BASE_URL = "https://api.pexels.com/v1/";
+
+
+
+async function searchSchoolPhotos(query="rural school childen") {
+  try {
+    const response = await fetch(`${BASE_URL}search?query=${encodeURIComponent(query)}&per_page=15&page=1`, {
+      method: "GET",
+      headers: { "Authorization": API_KEY, "Accept": "application/json" }
+    });
+
+    if (!response.ok) throw new Error(`HTTP Error! Status: ${response.status}`);
+
+    const data = await response.json();
+    const schoolPhotoContainer = document.querySelector(".school");
+    schoolPhotoContainer.innerHTML = '';
+    
+    let currentIndex = 0;
+    const img = document.createElement('img');
+    img.style.maxWidth = '100%';
+    
+    const updateImage = () => {
+      img.src = data.photos[currentIndex].src.medium;
+      img.alt = data.photos[currentIndex].alt || 'School image';
+    };
+    
+    const prevBtn = document.createElement('button');
+    prevBtn.textContent = 'Previous';
+    prevBtn.onclick = () => { if (currentIndex > 0) { currentIndex--; updateImage(); } };
+    
+    const nextBtn = document.createElement('button');
+    nextBtn.textContent = 'Next';
+    nextBtn.onclick = () => { if (currentIndex < data.photos.length - 1) { currentIndex++; updateImage(); } };
+    
+    schoolPhotoContainer.append(img, prevBtn, nextBtn);
+    updateImage();
+    
+    return data;
+  } catch (error) {
+    console.error("Error fetching photos from Pexels:", error);
+  }
+}
+
+searchSchoolPhotos();
+
+
+
+async function searchWaterPhotos(query="people water well community") {
+  try {
+    const response = await fetch(`${BASE_URL}search?query=${encodeURIComponent(query)}&per_page=15&page=1`, {
+      method: "GET",
+      headers: { "Authorization": API_KEY, "Accept": "application/json" }
+    });
+
+    if (!response.ok) throw new Error(`HTTP Error! Status: ${response.status}`);
+
+    const data = await response.json();
+    const schoolPhotoContainer = document.querySelector(".water");
+    schoolPhotoContainer.innerHTML = '';
+    
+    let currentIndex = 0;
+    const img = document.createElement('img');
+    img.style.maxWidth = '100%';
+    
+    const updateImage = () => {
+      img.src = data.photos[currentIndex].src.medium;
+      img.alt = data.photos[currentIndex].alt || 'School image';
+    };
+    
+    const prevBtn = document.createElement('button');
+    prevBtn.textContent = 'Previous';
+    prevBtn.onclick = () => { if (currentIndex > 0) { currentIndex--; updateImage(); } };
+    
+    const nextBtn = document.createElement('button');
+    nextBtn.textContent = 'Next';
+    nextBtn.onclick = () => { if (currentIndex < data.photos.length - 1) { currentIndex++; updateImage(); } };
+    
+    schoolPhotoContainer.append(img, prevBtn, nextBtn);
+    updateImage();
+    
+    return data;
+  } catch (error) {
+    console.error("Error fetching photos from Pexels:", error);
+  }
+}
+
+searchWaterPhotos();
+
+
+
+async function searchVaccinePhotos(query = "healthcare for remote village medicine") {
+  try {
+    const response = await fetch(`${BASE_URL}search?query=${encodeURIComponent(query)}&per_page=15&page=1`, {
+      method: "GET",
+      headers: { "Authorization": API_KEY, "Accept": "application/json" }
+    });
+
+    if (!response.ok) throw new Error(`HTTP Error! Status: ${response.status}`);
+
+    const data = await response.json();
+    const schoolPhotoContainer = document.querySelector(".vaccine");
+    schoolPhotoContainer.innerHTML = '';
+    
+    let currentIndex = 0;
+    const img = document.createElement('img');
+    img.style.maxWidth = '100%';
+    
+    const updateImage = () => {
+      img.src = data.photos[currentIndex].src.medium;
+      img.alt = data.photos[currentIndex].alt ;
+    };
+    
+    const prevBtn = document.createElement('button');
+    prevBtn.textContent = 'Previous';
+    prevBtn.onclick = () => { if (currentIndex > 0) { currentIndex--; updateImage(); } };
+    
+    const nextBtn = document.createElement('button');
+    nextBtn.textContent = 'Next';
+    nextBtn.onclick = () => { if (currentIndex < data.photos.length - 1) { currentIndex++; updateImage(); } };
+    
+    schoolPhotoContainer.append(img, prevBtn, nextBtn);
+    updateImage();
+    
+    return data;
+  } catch (error) {
+    console.error("Error fetching photos from Pexels:", error);
+  }
+}
+
+searchVaccinePhotos();
+
+     
+
+      let totalVal = 0;
+      let donorsList = [];
+
+      // Load data from LocalStorage
+      function loadData() {
+        // Load Total Value
+        const savedTotal = localStorage.getItem("aloneTotalVal");
+        if (savedTotal !== null) {
+          totalVal = parseInt(savedTotal);
+        }
+
+        // Load Donations
+        const savedDonations = localStorage.getItem("aloneDonations");
+        if (savedDonations) {
+          donorsList = JSON.parse(savedDonations);
+        } else {
+          // Default donations (only used the first time)
+          donorsList = [
+           
+          ];
+          saveData();
+        }
+
+        // Update the counter on screen
+        document.getElementById("mainCounter").innerText = "$" + totalVal.toLocaleString();
+      }
+
+      // Save both total and donations to LocalStorage
+      function saveData() {
+        localStorage.setItem("aloneTotalVal", totalVal);
+        localStorage.setItem("aloneDonations", JSON.stringify(donorsList));
+      }
+
+     
+      function executeImpact() {
+        const name = document.getElementById("inName").value.trim() || "Anonymous Ally";
+        const country = document.getElementById("inCountry").value.trim() || "Global";
+        const sector = document.getElementById("inSector").value;
+        const amt = parseInt(document.getElementById("inAmt").value);
+
+        if (!amt || amt <= 0) {
+          return alert("Please enter a valid donation amount.");
+        }
+
+        // Get current time
+        const now = new Date();
+        const donationTime = now.toLocaleString('en-GB', {
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false
+        }).replace(',', '');
+
+        // Add new donation
+        donorsList.unshift({
+          name: name,
+          amt: amt,
+          country: country,
+          sector: sector,
+          time: donationTime
+        });
+
+        // Update total
+        totalVal += amt;
+        document.getElementById("mainCounter").innerText = "$" + totalVal.toLocaleString();
+
+        // Clear form
+        document.getElementById("inName").value = "";
+        document.getElementById("inCountry").value = "";
+        document.getElementById("inAmt").value = "";
+
+        // Save everything
+        saveData();
+
+        // Refresh wall and go to ledger
+        renderWall();
+        route("donors");
+      }
+
+      // Render donor wall
+      function renderWall() {
+        const grid = document.getElementById("donor-ledger");
+        grid.innerHTML = donorsList
+          .map(
+            (d) => `
+          <div class="donor-card">
+              <div style="display:flex; justify-content:space-between; margin-bottom:15px;">
+                  <span class="mission-tag">${d.sector}</span>
+                  <span style="font-size:0.7rem; font-weight:700; opacity:0.5;">📍 ${d.country.toUpperCase()}</span>
+              </div>
+              <h3>${d.name}</h3>
+              <div class="amt">$${d.amt.toLocaleString()}</div>
+              <p style="opacity:0.6; font-size:0.75rem; margin-top:12px;">
+                ${d.time || 'Just now'}
+              </p>
+              <p style="opacity:0.2; font-size:0.6rem; margin-top:15px;">TX-ID: 2026-${Math.floor(Math.random() * 9999)}</p>
+          </div>
+        `
+          )
+          .join("");
+      }
+
+
+      function route(id) {
+        document
+          .querySelectorAll(".page-engine")
+          .forEach((v) => v.classList.remove("active"));
+        document
+          .querySelectorAll(".nav-links a")
+          .forEach((l) => l.classList.remove("active"));
+        document.getElementById(id + "-view").classList.add("active");
+        const link = document.getElementById("lnk-" + id);
+        if (link) link.classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function contributeTo(sector) {
+        route("home");
+        document.getElementById("inSector").value = sector;
+        setTimeout(() => {
+          document
+            .getElementById("impact-terminal")
+            .scrollIntoView({ behavior: "smooth", block: "center" });
+          document.getElementById("inName").focus();
+        }, 600);
+      }
+
+      // Slideshow (unchanged)
+      const slides = [
+        "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=2070",
+        "https://images.unsplash.com/photo-1542810634-7bcbae4e9911?q=80&w=2070",
+      ];
+      let sIdx = 0;
+      setInterval(() => {
+        sIdx = (sIdx + 1) % slides.length;
+        document.getElementById("hero-bg").style.backgroundImage =
+          `url('${slides[sIdx]}')`;
+      }, 5000);
+      document.getElementById("hero-bg").style.backgroundImage =
+        `url('${slides[0]}')`;
+
+      // Initialize when page loads
+      window.onload = function () {
+        loadData();
+        renderWall();
+      };
+    </script>
+  </body>
+</html>
